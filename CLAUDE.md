@@ -8,7 +8,7 @@ This project's code, decisions, and history live on the CatWrangler server, not 
 
 1. **Determine the project id.** Check the `CATWRANGLER_PROJECT_ID` environment variable first:
    - **If it is set (non-empty):** skip discovery and call `init_session` directly with that project id. Do not call `list_projects`.
-   - **If it is empty or unset:** call `list_projects`, then call `init_session` with the chosen project id. If more than one project could apply, ask me — do not guess. Once we settle on a project, suggest that I export `CATWRANGLER_PROJECT_ID=<id>` so future sessions skip this step.
+   - **If it is empty or unset:** call `list_projects`, then call `init_session` with the chosen project id. If more than one project could apply, ask me — do not guess. Once we settle on a project, add `CATWRANGLER_PROJECT_ID=<id>` to the environment so future sessions skip this step — write it to the appropriate persistent location (e.g. shell profile such as `~/.bashrc`/`~/.zshrc`, a project `.env`, or the environment's env config) rather than only exporting it for the current shell.
 
 2. `init_session` returns an `agent_id`. Include it as `_agent_id` in EVERY later call to this server. After `AUTH_REQUIRED` or a reconnect, reclaim that `agent_id` rather than starting a new identity.
 
